@@ -48,26 +48,6 @@
   pointer-events: none;
 }
 
-/* zoomed detail of the dashboard screenshot */
-.shot-detail {
-  margin: 0;
-  position: relative;
-  aspect-ratio: 16 / 10.5;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-muted);
-  background: #fff;
-  box-shadow: var(--shadow-raised);
-}
-
-.shot-detail img {
-  position: absolute;
-  width: 185%;
-  max-width: none;
-  left: -78%;
-  top: -21%;
-}
-
 .solution-list {
   display: grid;
   gap: 12px;

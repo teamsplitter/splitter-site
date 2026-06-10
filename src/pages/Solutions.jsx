@@ -81,10 +81,10 @@ function Solutions() {
             eyebrow="03 — Optimization"
             title="Operational optimization"
             media={
-              <figure className="shot-detail">
+              <figure className="solution-photo">
                 <img
-                  src="/images/software.png"
-                  alt="Detail of the Splitter dashboard: live stack voltage and current at the chosen operating point"
+                  src="/images/wind-energy.jpg"
+                  alt="A wind farm under a blue sky — the renewable energy that drives green hydrogen production"
                   loading="lazy"
                 />
               </figure>
