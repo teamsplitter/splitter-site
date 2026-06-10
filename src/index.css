@@ -7,6 +7,7 @@
   /* Colors */
   --bg-canvas: #f7f9fc;
   --bg-widget: #ffffff;
+  --bg-tint: #e8eff8; /* navy-tinted band — between canvas and brand */
   --border-muted: #e3e9f1;
   --border-strong: #cfd9e6;
 
@@ -424,29 +425,55 @@ ul {
 }
 
 /* ---------- Page header (Solutions / About) ----------
-   A navy band, flowing from the navy nav — gives interior pages a
-   confident opening and real contrast with the white section below. */
+   A tinted blue band: clearly set off from the navy nav above AND the
+   white section below, so interior pages open with their own surface. */
 
 .page-header {
-  background-color: var(--brand-blue);
+  background-color: var(--bg-tint);
   padding: clamp(48px, 7vw, 84px) 0 clamp(44px, 6vw, 68px);
 }
 
 .page-header h1 {
-  color: #fff;
   max-width: 22ch;
   margin-bottom: 0.35em;
 }
 
-.page-header .eyebrow {
-  color: var(--sky-on-navy);
-}
-
 .page-header .lede {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--text-secondary);
   margin-bottom: 0;
 }
 
+/* overlapping avatar strip (About) */
+.header-avatars {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.header-avatars .avatars {
+  display: flex;
+}
+
+.header-avatars .avatars img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--bg-tint);
+  background: var(--bg-tint);
+}
+
+.header-avatars .avatars img + img {
+  margin-left: -12px;
+}
+
+.header-avatars .note {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
 
 /* ---------- CTA band ----------
    A contained navy panel floating on the light canvas, so it reads as

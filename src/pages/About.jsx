@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import PageHeader from "../components/PageHeader";
 import TeamMember from "../components/TeamMember";
 import { useReveal } from "../lib/useReveal";
 import "./About.css";
@@ -46,46 +46,32 @@ function About() {
 
   return (
     <div ref={scope}>
-      {/* The team sheet: title block + people in one ruled panel,
-          like the parts list of a technical drawing. */}
-      <section className="sheet-wrap">
-        <div className="container">
-          <div className="team-sheet" data-reveal>
-            <div className="sheet-cell sheet-title">
-              <div>
-                <span className="eyebrow">About us</span>
-                <h1>The team behind Splitter</h1>
-                <p className="lede">
-                  We are a dedicated team of engineering students focused on
-                  the future of sustainable energy through advanced modeling
-                  of electrolysis stacks.
-                </p>
-              </div>
-              <p className="sheet-meta">
-                Eindhoven University of Technology — five disciplines, one
-                stack.
-              </p>
-            </div>
-
-            {TEAM.slice(0, 2).map((member) => (
-              <TeamMember key={member.name} {...member} />
+      <PageHeader
+        eyebrow="About us"
+        title="The team behind Splitter"
+        lede="We are a dedicated team of engineering students focused on the future of sustainable energy through advanced modeling of electrolysis stacks."
+      >
+        <div className="header-avatars">
+          <span className="avatars" aria-hidden="true">
+            {TEAM.map((m) => (
+              <img key={m.name} src={m.imageSrc} alt="" />
             ))}
+          </span>
+          <span className="note">
+            Five engineers &amp; strategists · TU Eindhoven
+          </span>
+        </div>
+      </PageHeader>
 
-            <div className="sheet-cell sheet-brand">
-              <img src="/images/logo.png" alt="Splitter" />
-              <div>
-                <p>
-                  Mechanical, chemical, software and strategy — pointed at one
-                  machine.
-                </p>
-                <Link className="sheet-link" to="/about/#mission">
-                  Our mission <span aria-hidden="true">↓</span>
-                </Link>
-              </div>
-            </div>
-
-            {TEAM.slice(2).map((member) => (
-              <TeamMember key={member.name} {...member} />
+      <section className="section flush-top">
+        <div className="container">
+          <div className="team-head" data-reveal>
+            <span className="eyebrow">The people</span>
+            <h2>Meet the team</h2>
+          </div>
+          <div className="team-grid">
+            {TEAM.map((member, i) => (
+              <TeamMember key={member.name} {...member} delay={(i % 3) * 0.1} />
             ))}
           </div>
         </div>
@@ -102,7 +88,7 @@ function About() {
         </span>
       </section>
 
-      <section id="mission" className="section bg-light">
+      <section className="section bg-light">
         <div className="container mission-grid">
           <div className="mission-copy" data-reveal>
             <span className="eyebrow">Our mission</span>
