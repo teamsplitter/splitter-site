@@ -423,95 +423,60 @@ ul {
   }
 }
 
-/* ---------- Page header (Solutions / About) ---------- */
+/* ---------- Page header (Solutions / About) ----------
+   A navy band, flowing from the navy nav — gives interior pages a
+   confident opening and real contrast with the white section below. */
 
 .page-header {
-  background-color: var(--bg-canvas);
-  border-bottom: 1px solid var(--border-muted);
-  padding: clamp(48px, 7vw, 84px) 0 clamp(40px, 6vw, 64px);
+  background-color: var(--brand-blue);
+  padding: clamp(48px, 7vw, 84px) 0 clamp(44px, 6vw, 68px);
 }
 
 .page-header h1 {
+  color: #fff;
   max-width: 22ch;
   margin-bottom: 0.35em;
 }
 
-.page-header .lede {
-  margin-bottom: 0;
-}
-
-/* photo hero variant */
-.page-header.has-hero {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--brand-blue);
-  border-bottom: none;
-  padding: 0;
-}
-
-.page-hero-img {
-  position: absolute;
-  inset: 0;
-}
-
-.page-hero-img img {
-  width: 100%;
-  height: 112%;
-  margin-top: -6%;
-  object-fit: cover;
-  will-change: transform;
-}
-
-.page-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      100deg,
-      rgba(9, 24, 56, 0.88) 0%,
-      rgba(9, 24, 56, 0.62) 45%,
-      rgba(9, 24, 56, 0.42) 100%
-    );
-}
-
-.page-hero-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-top: clamp(96px, 13vw, 150px);
-  padding-bottom: clamp(44px, 6vw, 64px);
-}
-
-.page-header.has-hero .eyebrow {
+.page-header .eyebrow {
   color: var(--sky-on-navy);
 }
 
-.page-header.has-hero h1 {
-  color: #fff;
+.page-header .lede {
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0;
 }
 
-.page-header.has-hero .lede {
-  color: rgba(255, 255, 255, 0.85);
+/* overlapping avatar strip (About) */
+.header-avatars {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
 }
 
-.page-hero-caption {
-  margin: 0 0 0.35em;
-  color: rgba(255, 255, 255, 0.82);
-  text-shadow: 0 1px 14px rgba(9, 24, 56, 0.6);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  max-width: 24ch;
-  text-align: right;
-  flex: none;
+.header-avatars .avatars {
+  display: flex;
 }
 
-@media (max-width: 920px) {
-  .page-hero-caption {
-    display: none;
-  }
+.header-avatars .avatars img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--brand-blue);
+  background: var(--brand-blue);
+}
+
+.header-avatars .avatars img + img {
+  margin-left: -12px;
+}
+
+.header-avatars .note {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.66);
 }
 
 /* ---------- CTA band ----------

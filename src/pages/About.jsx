@@ -50,9 +50,18 @@ function About() {
         eyebrow="About us"
         title="The team behind Splitter"
         lede="We are a dedicated team of engineering students focused on the future of sustainable energy through advanced modeling of electrolysis stacks."
-        image="/images/hero-2.jpg"
-        caption="Eindhoven University of Technology — where Splitter is built"
-      />
+      >
+        <div className="header-avatars">
+          <span className="avatars" aria-hidden="true">
+            {TEAM.map((m) => (
+              <img key={m.name} src={m.imageSrc} alt="" />
+            ))}
+          </span>
+          <span className="note">
+            Five engineers &amp; strategists · TU Eindhoven
+          </span>
+        </div>
+      </PageHeader>
 
       <section className="section flush-top">
         <div className="container">
@@ -66,6 +75,17 @@ function About() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="campus-band" aria-label="Eindhoven University of Technology campus">
+        <img
+          src="/images/hero-2.jpg"
+          alt="The Eindhoven University of Technology campus on a clear day"
+          loading="lazy"
+        />
+        <span className="campus-caption">
+          Eindhoven University of Technology — where Splitter is built
+        </span>
       </section>
 
       <section className="section bg-light">
