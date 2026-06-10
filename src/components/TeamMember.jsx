@@ -1,6 +1,6 @@
 import React from "react";
 
-function TeamMember({ name, role, linkedinUrl, imageSrc, delay = 0 }) {
+function TeamMember({ name, role, linkedinUrl, imageSrc }) {
   return (
     <a
       className="team-member"
@@ -8,7 +8,6 @@ function TeamMember({ name, role, linkedinUrl, imageSrc, delay = 0 }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${name} — ${role}, on LinkedIn`}
-      data-reveal={delay || undefined}
     >
       <div className="team-member-img">
         <img src={imageSrc} alt={name} loading="lazy" />

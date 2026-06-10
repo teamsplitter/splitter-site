@@ -7,14 +7,12 @@ import React from "react";
 function SolutionRow({ eyebrow, title, media, flip = false, children }) {
   return (
     <div className={`solution-row${flip ? " flip" : ""}`}>
-      <div className="solution-copy" data-reveal>
+      <div className="solution-copy">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h2>{title}</h2>
         {children}
       </div>
-      <div className="solution-media" data-reveal="0.12">
-        {media}
-      </div>
+      <div className="solution-media">{media}</div>
     </div>
   );
 }

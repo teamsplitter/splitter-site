@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import PageHeader from "../components/PageHeader";
 import TeamMember from "../components/TeamMember";
-import { useReveal } from "../lib/useReveal";
 import "./About.css";
 
 const TEAM = [
@@ -42,10 +41,8 @@ function About() {
     document.title = "About Us • Splitter";
   }, []);
 
-  const scope = useReveal();
-
   return (
-    <div ref={scope}>
+    <div>
       <PageHeader
         eyebrow="About us"
         title="The team behind Splitter"
@@ -65,13 +62,13 @@ function About() {
 
       <section className="section flush-top">
         <div className="container">
-          <div className="team-head" data-reveal>
+          <div className="team-head">
             <span className="eyebrow">The people</span>
             <h2>Meet the team</h2>
           </div>
           <div className="team-grid">
-            {TEAM.map((member, i) => (
-              <TeamMember key={member.name} {...member} delay={(i % 3) * 0.1} />
+            {TEAM.map((member) => (
+              <TeamMember key={member.name} {...member} />
             ))}
           </div>
         </div>
@@ -90,7 +87,7 @@ function About() {
 
       <section className="section bg-light">
         <div className="container mission-grid">
-          <div className="mission-copy" data-reveal>
+          <div className="mission-copy">
             <span className="eyebrow">Our mission</span>
             <h2>Clean hydrogen needs trustworthy machines</h2>
             <p>
@@ -120,7 +117,7 @@ function About() {
             </p>
           </div>
 
-          <aside id="contact" className="contact-card" data-reveal="0.1">
+          <aside id="contact" className="contact-card">
             <h3>Contact us</h3>
             <dl>
               <div>

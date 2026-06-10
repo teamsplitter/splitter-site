@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import BrowserFrame from "../components/BrowserFrame";
 import CtaBand from "../components/CtaBand";
-import { useReveal } from "../lib/useReveal";
 import "./Home.css";
 
 const BENEFITS = [
@@ -29,10 +28,8 @@ function Home() {
     document.title = "Home • Splitter";
   }, []);
 
-  const scope = useReveal();
-
   return (
-    <div ref={scope}>
+    <div>
       <Hero
         image="/images/hero-1.jpg"
         eyebrow="Predictive maintenance for PEM electrolysis"
@@ -44,7 +41,7 @@ function Home() {
 
       <section className="section">
         <div className="container feature-grid">
-          <div className="feature-copy" data-reveal>
+          <div className="feature-copy">
             <span className="eyebrow">What we do</span>
             <h2>Precision engineering, made visible</h2>
             <p>
@@ -66,7 +63,7 @@ function Home() {
               </span>
             </Link>
           </div>
-          <div className="feature-media" data-reveal="0.12">
+          <div className="feature-media">
             <BrowserFrame
               src="/images/software.png"
               alt="The Splitter monitoring dashboard showing live stack telemetry, cell health and maintenance suggestions"
@@ -77,13 +74,13 @@ function Home() {
 
       <section className="section bg-light">
         <div className="container">
-          <div className="benefits-head" data-reveal>
+          <div className="benefits-head">
             <span className="eyebrow">Why partner with us</span>
             <h2>Built for operators, not demos</h2>
           </div>
           <div className="benefits-grid">
             {BENEFITS.map((b, i) => (
-              <article className="benefit-card" key={b.title} data-reveal={i * 0.1 || undefined}>
+              <article className="benefit-card" key={b.title}>
                 <span className="benefit-index">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{b.title}</h3>
                 <p>{b.description}</p>

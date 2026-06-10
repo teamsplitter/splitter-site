@@ -7,7 +7,6 @@ import {
   EfficiencyFigure,
 } from "../components/SolutionFigures";
 import CtaBand from "../components/CtaBand";
-import { useReveal } from "../lib/useReveal";
 import "./Solutions.css";
 
 function Solutions() {
@@ -15,10 +14,8 @@ function Solutions() {
     document.title = "Solutions • Splitter";
   }, []);
 
-  const scope = useReveal();
-
   return (
-    <div ref={scope}>
+    <div>
       <PageHeader
         eyebrow="Solutions"
         title="Models built for the hydrogen industry"
