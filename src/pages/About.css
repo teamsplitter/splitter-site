@@ -94,44 +94,6 @@
   transform: translate(2px, -2px);
 }
 
-/* ---------- Campus band ---------- */
-
-.campus-band {
-  position: relative;
-  max-height: 420px;
-  overflow: hidden;
-}
-
-.campus-band img {
-  width: 100%;
-  height: 100%;
-  min-height: 240px;
-  max-height: 420px;
-  object-fit: cover;
-}
-
-.campus-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgba(17, 49, 109, 0.05), rgba(17, 49, 109, 0.05)),
-    linear-gradient(transparent 55%, rgba(9, 24, 56, 0.66));
-}
-
-.campus-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 18px;
-  z-index: 1;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.88rem;
-  font-weight: 500;
-  padding: 0 var(--gutter);
-}
-
 /* ---------- Mission + contact ---------- */
 
 .mission-grid {
