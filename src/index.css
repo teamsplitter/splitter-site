@@ -157,6 +157,11 @@ ul {
   background-color: var(--bg-canvas);
 }
 
+/* first section after a page header sits closer to it */
+.section.flush-top {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
 /* Section intro pattern: eyebrow + heading + optional lede */
 .eyebrow {
   display: block;
@@ -423,7 +428,7 @@ ul {
 .page-header {
   background-color: var(--bg-widget);
   border-bottom: 1px solid var(--border-muted);
-  padding: clamp(56px, 8vw, 96px) 0;
+  padding: clamp(48px, 7vw, 84px) 0 clamp(40px, 6vw, 64px);
 }
 
 .page-header h1 {
@@ -435,30 +440,33 @@ ul {
   margin-bottom: 0;
 }
 
-/* ---------- CTA band ---------- */
+/* ---------- CTA band ----------
+   A contained navy panel floating on the light canvas, so it reads as
+   its own component and never blends into the navy footer below. */
 
 .cta-band {
-  background:
-    linear-gradient(115deg, rgba(14, 165, 233, 0.14), transparent 55%),
-    var(--brand-blue);
-  color: #fff;
-  padding: clamp(56px, 7vw, 88px) 0;
+  padding: 0 0 var(--section-pad);
 }
 
-.cta-band-inner {
+.cta-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
   flex-wrap: wrap;
+  background-color: var(--brand-blue);
+  color: #fff;
+  border-radius: 20px;
+  padding: clamp(36px, 5vw, 60px) clamp(28px, 5vw, 64px);
+  box-shadow: 0 28px 60px -28px rgba(17, 49, 109, 0.45);
 }
 
-.cta-band h2 {
+.cta-panel h2 {
   color: #fff;
   margin-bottom: 0.3em;
 }
 
-.cta-band p {
+.cta-panel p {
   color: rgba(255, 255, 255, 0.75);
   margin: 0;
   max-width: 52ch;

@@ -1,8 +1,11 @@
 import React, { useEffect } from "react";
 import PageHeader from "../components/PageHeader";
 import SolutionRow from "../components/SolutionRow";
-import BrowserFrame from "../components/BrowserFrame";
-import EfficiencyDiagram from "../components/EfficiencyDiagram";
+import {
+  StackFigure,
+  AnomalyFigure,
+  EfficiencyFigure,
+} from "../components/SolutionFigures";
 import CtaBand from "../components/CtaBand";
 import { useReveal } from "../lib/useReveal";
 import "./Solutions.css";
@@ -22,20 +25,12 @@ function Solutions() {
         lede="Advanced machine learning and predictive analytics, applied to the systems that make green hydrogen possible."
       />
 
-      <section className="section">
+      <section className="section flush-top">
         <div className="container solutions-stack">
           <SolutionRow
             eyebrow="01 — Modeling"
             title="Electrolysis stack modeling"
-            media={
-              <figure className="solution-photo">
-                <img
-                  src="/images/hero-1.jpg"
-                  alt="A PEM electrolyser stack in an industrial test bay"
-                  loading="lazy"
-                />
-              </figure>
-            }
+            media={<StackFigure />}
           >
             <p>
               We develop high-precision machine learning models that capture
@@ -62,12 +57,7 @@ function Solutions() {
             eyebrow="02 — Maintenance"
             title="Predictive maintenance"
             flip
-            media={
-              <BrowserFrame
-                src="/images/software.png"
-                alt="The Splitter dashboard ranking maintenance suggestions next to live cell health data"
-              />
-            }
+            media={<AnomalyFigure />}
           >
             <p>
               By processing real-time sensor data through our
@@ -84,7 +74,7 @@ function Solutions() {
           <SolutionRow
             eyebrow="03 — Optimization"
             title="Operational optimization"
-            media={<EfficiencyDiagram />}
+            media={<EfficiencyFigure />}
           >
             <p>
               Our models identify optimal operating parameters to balance

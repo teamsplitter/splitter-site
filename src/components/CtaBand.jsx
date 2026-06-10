@@ -4,14 +4,16 @@ import { Link } from "react-router-dom";
 function CtaBand({ title, text, actionText, actionTo }) {
   return (
     <section className="cta-band">
-      <div className="container cta-band-inner">
-        <div>
-          <h2>{title}</h2>
-          <p>{text}</p>
+      <div className="container">
+        <div className="cta-panel">
+          <div>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </div>
+          <Link to={actionTo} className="btn btn-light">
+            {actionText}
+          </Link>
         </div>
-        <Link to={actionTo} className="btn btn-light">
-          {actionText}
-        </Link>
       </div>
     </section>
   );

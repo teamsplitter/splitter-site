@@ -24,30 +24,6 @@
   margin-bottom: 0.55em;
 }
 
-.solution-photo {
-  margin: 0;
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-raised);
-}
-
-.solution-photo img {
-  width: 100%;
-  aspect-ratio: 16 / 10.5;
-  object-fit: cover;
-}
-
-/* the one consistent photo treatment: a whisper of brand navy */
-.solution-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(17, 49, 109, 0.12);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
 .solution-list {
   display: grid;
   gap: 12px;
@@ -75,9 +51,9 @@
   color: var(--text-primary);
 }
 
-/* ---------- Efficiency diagram ---------- */
+/* ---------- Solution figures (shared engineering-report style) ---------- */
 
-.efficiency-diagram {
+.solution-figure {
   margin: 0;
   background: var(--bg-widget);
   border: 1px solid var(--border-muted);
@@ -86,76 +62,114 @@
   padding: clamp(18px, 2.5vw, 30px) clamp(14px, 2vw, 24px) 14px;
 }
 
-.efficiency-diagram svg {
+.solution-figure svg {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.efficiency-diagram .grid {
+/* plot furniture */
+.solution-figure .grid {
   stroke: var(--border-muted);
   stroke-width: 1;
 }
 
-.efficiency-diagram .axis {
+.solution-figure .axis {
   stroke: var(--border-strong);
   stroke-width: 1.5;
 }
 
-.efficiency-diagram .window {
-  fill: rgba(14, 165, 233, 0.08);
-}
-
-.efficiency-diagram .curve {
-  fill: none;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.efficiency-diagram .curve.primary {
-  stroke: var(--brand-blue);
-}
-
-.efficiency-diagram .curve.secondary {
-  stroke: var(--brand-accent);
-}
-
-.efficiency-diagram .drop {
+.solution-figure .dash {
   stroke: var(--border-strong);
   stroke-width: 1;
   stroke-dasharray: 3 5;
 }
 
-.efficiency-diagram .marker-ring {
+.solution-figure .leader {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+/* curves */
+.solution-figure .curve-navy,
+.solution-figure .curve-sky {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.solution-figure .curve-navy {
+  stroke: var(--brand-blue);
+}
+
+.solution-figure .curve-sky {
+  stroke: var(--brand-accent);
+}
+
+/* flows (stack figure) */
+.solution-figure .flow {
+  stroke: var(--text-faint);
+  stroke-width: 1.5;
+}
+
+.solution-figure .flow-head {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* fills */
+.solution-figure .f-navy {
+  fill: var(--brand-blue);
+}
+
+.solution-figure .f-sky {
+  fill: var(--brand-accent);
+}
+
+.solution-figure .f-sky-mid {
+  fill: rgba(14, 165, 233, 0.38);
+}
+
+.solution-figure .f-sky-soft {
+  fill: rgba(14, 165, 233, 0.1);
+}
+
+/* markers */
+.solution-figure .marker-ring {
   fill: none;
   stroke: var(--brand-accent);
   stroke-width: 1.5;
 }
 
-.efficiency-diagram .marker {
+.solution-figure .marker-dot {
   fill: var(--brand-blue);
 }
 
-.efficiency-diagram .label {
+/* labels */
+.solution-figure .lbl {
   font-family: var(--font-family);
   font-size: 13px;
   font-weight: 600;
+  fill: var(--text-secondary);
 }
 
-.efficiency-diagram .label.navy {
+.solution-figure .lbl-navy {
   fill: var(--brand-blue);
 }
 
-.efficiency-diagram .label.muted {
-  fill: var(--text-faint);
-}
-
-.efficiency-diagram .label.accent {
+.solution-figure .lbl-sky {
   fill: var(--accent-text);
   font-size: 12px;
 }
 
-.efficiency-diagram figcaption {
+.solution-figure .lbl-muted {
+  fill: var(--text-faint);
+}
+
+.solution-figure figcaption {
   margin-top: 10px;
   padding: 0 6px 4px;
   font-size: 0.82rem;

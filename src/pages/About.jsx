@@ -58,7 +58,7 @@ function About() {
         lede="We are a dedicated team of engineering students focused on the future of sustainable energy through advanced modeling of electrolysis stacks."
       />
 
-      <section className="section">
+      <section className="section flush-top">
         <div className="container">
           <div className="team-head" data-reveal>
             <span className="eyebrow">The people</span>
