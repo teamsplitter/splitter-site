@@ -447,37 +447,6 @@ ul {
   margin-bottom: 0;
 }
 
-/* overlapping avatar strip (About) */
-.header-avatars {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 28px;
-}
-
-.header-avatars .avatars {
-  display: flex;
-}
-
-.header-avatars .avatars img {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2.5px solid var(--brand-blue);
-  background: var(--brand-blue);
-}
-
-.header-avatars .avatars img + img {
-  margin-left: -12px;
-}
-
-.header-avatars .note {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.66);
-}
 
 /* ---------- CTA band ----------
    A contained navy panel floating on the light canvas, so it reads as
