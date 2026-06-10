@@ -18,12 +18,6 @@ const TEAM = [
     imageSrc: "/images/team/member-2.jpg",
   },
   {
-    name: "Dimitar Vasilev",
-    role: "Software Developer",
-    linkedinUrl: "https://www.linkedin.com/in/dimitar-vasilev-846846275/",
-    imageSrc: "/images/team/member-3.jpg",
-  },
-  {
     name: "Thomas Christmas",
     role: "Software Developer",
     linkedinUrl: "https://www.linkedin.com/in/thomas-christmas-553a90285/",

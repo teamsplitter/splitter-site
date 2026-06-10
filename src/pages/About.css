@@ -8,13 +8,17 @@
   margin-bottom: 0;
 }
 
+/* Five members: wrap at three per row, center the short last row */
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 22px;
 }
 
 .team-member {
+  flex: 0 1 calc((100% - 44px) / 3);
+  min-width: 0;
   display: block;
   background: var(--bg-widget);
   border: 1px solid var(--border-muted);
@@ -189,8 +193,8 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 920px) {
-  .team-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .team-member {
+    flex-basis: calc((100% - 22px) / 2);
   }
   .mission-grid {
     grid-template-columns: 1fr;
@@ -201,8 +205,8 @@
 }
 
 @media (max-width: 540px) {
-  .team-grid {
-    grid-template-columns: 1fr;
+  .team-member {
+    flex-basis: 100%;
     max-width: 420px;
   }
 }
