@@ -1,11 +1,7 @@
 import React, { useEffect } from "react";
 import PageHeader from "../components/PageHeader";
 import SolutionRow from "../components/SolutionRow";
-import {
-  StackFigure,
-  AnomalyFigure,
-  EfficiencyFigure,
-} from "../components/SolutionFigures";
+import BrowserFrame from "../components/BrowserFrame";
 import CtaBand from "../components/CtaBand";
 import "./Solutions.css";
 
@@ -27,7 +23,15 @@ function Solutions() {
           <SolutionRow
             eyebrow="01 — Modeling"
             title="Electrolysis stack modeling"
-            media={<StackFigure />}
+            media={
+              <figure className="solution-photo">
+                <img
+                  src="/images/hero-1.jpg"
+                  alt="A PEM electrolyser stack in an industrial test bay"
+                  loading="lazy"
+                />
+              </figure>
+            }
           >
             <p>
               We develop high-precision machine learning models that capture
@@ -54,7 +58,12 @@ function Solutions() {
             eyebrow="02 — Maintenance"
             title="Predictive maintenance"
             flip
-            media={<AnomalyFigure />}
+            media={
+              <BrowserFrame
+                src="/images/software.png"
+                alt="The Splitter dashboard ranking maintenance suggestions next to live cell health data"
+              />
+            }
           >
             <p>
               By processing real-time sensor data through our
@@ -71,7 +80,15 @@ function Solutions() {
           <SolutionRow
             eyebrow="03 — Optimization"
             title="Operational optimization"
-            media={<EfficiencyFigure />}
+            media={
+              <figure className="shot-detail">
+                <img
+                  src="/images/software.png"
+                  alt="Detail of the Splitter dashboard: live stack voltage and current at the chosen operating point"
+                  loading="lazy"
+                />
+              </figure>
+            }
           >
             <p>
               Our models identify optimal operating parameters to balance
