@@ -1,51 +1,73 @@
-import React, { useState, useEffect } from "react";
+import React, { useRef } from "react";
+import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-function Hero({ slides, title, text, primaryAction, secondaryAction }) {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = slides?.length || 1;
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-  useEffect(() => {
-    if (totalSlides <= 1) return;
+function Hero({ eyebrow, title, text, primaryAction, secondaryAction, image }) {
+  const heroRef = useRef(null);
 
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 5000); // Change every 5 seconds
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+      const hero = heroRef.current;
 
-    return () => clearInterval(interval);
-  }, [totalSlides]);
+      // quiet entrance
+      gsap.fromTo(
+        hero.querySelectorAll(".hero-content > *"),
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power2.out", delay: 0.1 },
+      );
+      gsap.fromTo(
+        hero.querySelector(".hero-image img"),
+        { scale: 1.06 },
+        { scale: 1, duration: 1.6, ease: "power2.out" },
+      );
+
+      // the one soft parallax
+      gsap.to(hero.querySelector(".hero-image img"), {
+        yPercent: 10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    },
+    { scope: heroRef },
+  );
 
   return (
-    <div className="hero-wrapper">
-      {slides &&
-        slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`hero-slide ${currentSlide === index ? "active" : ""}`}
-            style={{ backgroundImage: `url('${slide}')` }}
-          ></div>
-        ))}
+    <section className="hero" ref={heroRef}>
+      <div className="hero-image" aria-hidden="true">
+        <img src={image} alt="" fetchPriority="high" />
+      </div>
+      <div className="hero-overlay" aria-hidden="true" />
 
-      <div className="hero-overlay"></div>
-
-      <div className="hero-content container">
-        <div className="hero-content-inner">
-          <h1 className="hero-title">{title}</h1>
-          <p className="hero-text">{text}</p>
-          <div className="hero-actions">
-            {primaryAction && (
-              <a href={primaryAction.link} className="btn btn-secondary">
-                {primaryAction.text}
-              </a>
-            )}
-            {secondaryAction && (
-              <a href={secondaryAction.link} className="btn btn-outline-white">
-                {secondaryAction.text}
-              </a>
-            )}
-          </div>
+      <div className="container hero-content">
+        {eyebrow && <span className="eyebrow hero-eyebrow">{eyebrow}</span>}
+        <h1 className="hero-title">{title}</h1>
+        <p className="hero-text">{text}</p>
+        <div className="hero-actions">
+          {primaryAction && (
+            <Link to={primaryAction.link} className="btn btn-light">
+              {primaryAction.text}
+            </Link>
+          )}
+          {secondaryAction && (
+            <Link to={secondaryAction.link} className="btn btn-outline-white">
+              {secondaryAction.text}
+            </Link>
+          )}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

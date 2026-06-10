@@ -1,92 +1,111 @@
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
-import "./Solutions.css";
+import PageHeader from "../components/PageHeader";
 import SolutionRow from "../components/SolutionRow";
+import BrowserFrame from "../components/BrowserFrame";
+import EfficiencyDiagram from "../components/EfficiencyDiagram";
+import CtaBand from "../components/CtaBand";
+import { useReveal } from "../lib/useReveal";
+import "./Solutions.css";
 
 function Solutions() {
   useEffect(() => {
     document.title = "Solutions • Splitter";
   }, []);
 
-  return (
-    <>
-      <div className="solutions-header">
-        <div className="container">
-          <h1>Our Solutions</h1>
-          <p className="solutions-subtitle">
-            Advanced ML models and predictive analytics built for the hydrogen
-            industry.
-          </p>
-        </div>
-      </div>
+  const scope = useReveal();
 
-      <div className="section">
-        <div className="container">
+  return (
+    <div ref={scope}>
+      <PageHeader
+        eyebrow="Solutions"
+        title="Models built for the hydrogen industry"
+        lede="Advanced machine learning and predictive analytics, applied to the systems that make green hydrogen possible."
+      />
+
+      <section className="section">
+        <div className="container solutions-stack">
           <SolutionRow
-            title="Electrolysis Stack Modeling"
-            imageSrc="/images/hero-1.jpg"
-            imageAlt="Stack Modeling Visualization"
+            eyebrow="01 — Modeling"
+            title="Electrolysis stack modeling"
+            media={
+              <figure className="solution-photo">
+                <img
+                  src="/images/hero-1.jpg"
+                  alt="A PEM electrolyser stack in an industrial test bay"
+                  loading="lazy"
+                />
+              </figure>
+            }
           >
             <p>
-              We're focused on developing high-precision machine learning models
-              to analyze the electrochemical, thermal, and fluid dynamic
-              behaviors of electrolysis stacks. This enables:
+              We develop high-precision machine learning models that capture
+              the electrochemical, thermal and fluid-dynamic behaviour of
+              electrolysis stacks. This enables:
             </p>
             <ul className="solution-list">
               <li>
-                <strong>Thermal Management:</strong> Predicting hotspots and
+                <strong>Thermal management</strong> — predicting hotspots and
                 optimizing cooling strategies.
               </li>
               <li>
-                <strong>Performance Analysis:</strong> Understanding
-                voltage-current characteristics under varying loads.
+                <strong>Performance analysis</strong> — understanding
+                voltage–current characteristics under varying loads.
               </li>
               <li>
-                <strong>Degradation Tracking:</strong> Monitoring the health of
-                membranes and electrodes over time.
+                <strong>Degradation tracking</strong> — monitoring the health
+                of membranes and electrodes over time.
               </li>
             </ul>
           </SolutionRow>
 
           <SolutionRow
-            title="Predictive Maintenance"
-            imageSrc="/images/hero-2.jpg"
-            imageAlt="Maintenance Dashboard"
+            eyebrow="02 — Maintenance"
+            title="Predictive maintenance"
+            flip
+            media={
+              <BrowserFrame
+                src="/images/software.png"
+                alt="The Splitter dashboard ranking maintenance suggestions next to live cell health data"
+              />
+            }
           >
             <p>
-              By processing real-time sensor data through our anomaly-detection
-              models, we can identify patterns that indicate early-stage faults.
-              This approach to predictive maintenance helps in reducing downtime
-              and extending the lifespan of expensive stack components.
+              By processing real-time sensor data through our
+              anomaly-detection models, we identify patterns that indicate
+              early-stage faults — before they become failures.
+            </p>
+            <p>
+              This approach to maintenance reduces downtime and extends the
+              lifespan of the most expensive stack components, so service
+              happens on your schedule rather than the stack's.
             </p>
           </SolutionRow>
 
           <SolutionRow
-            title="Operational Optimization"
-            imageSrc="/images/hero-3.jpg"
-            imageAlt="Optimization Graph"
+            eyebrow="03 — Optimization"
+            title="Operational optimization"
+            media={<EfficiencyDiagram />}
           >
             <p>
-              Our machine learning models are designed to identify optimal
-              operating parameters to balance hydrogen production efficiency
-              with energy consumption, providing insights that could minimize
-              standard OPEX while meeting output expectations.
+              Our models identify optimal operating parameters to balance
+              hydrogen production efficiency with energy consumption —
+              minimizing standard OPEX while meeting output expectations.
+            </p>
+            <p>
+              The result is a clear, defensible answer to a daily question:
+              how hard should this stack be running right now?
             </p>
           </SolutionRow>
-
-          <div className="cta-block">
-            <h2>Interested in Splitter?</h2>
-            <p>
-              Connect with our team to learn more about our modeling approach
-              and explore collaboration opportunities.
-            </p>
-            <Link to="/about" className="btn btn-secondary">
-              Get in Touch
-            </Link>
-          </div>
         </div>
-      </div>
-    </>
+      </section>
+
+      <CtaBand
+        title="Interested in Splitter?"
+        text="Connect with our team to learn more about our modeling approach and explore collaboration opportunities."
+        actionText="Get in touch"
+        actionTo="/about/#contact"
+      />
+    </div>
   );
 }
 

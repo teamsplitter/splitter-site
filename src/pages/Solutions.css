@@ -1,84 +1,178 @@
-/* Page Header */
-.solutions-header {
-  background-color: var(--bg-canvas);
-  padding: 50px 0;
-  text-align: center;
-  border-bottom: 1px solid var(--border-muted);
+/* ---------- Solution rows ---------- */
+
+.solutions-stack {
+  display: grid;
+  gap: clamp(72px, 10vw, 128px);
 }
 
-.solutions-header h1 {
-  font-size: 2.5rem;
-  margin-top: 0;
-  margin-bottom: 16px;
-  color: var(--brand-blue);
-}
-
-.solutions-subtitle {
-  font-size: 1.2rem;
-  max-width: 700px;
-  margin: 0 auto;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-/* Solutions Content */
 .solution-row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-  margin-bottom: 80px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(36px, 6vw, 80px);
   align-items: center;
 }
 
-@media (min-width: 768px) {
-  .solution-row {
-    grid-template-columns: 1fr 1fr;
-  }
-  /* Alternating layout for desktop */
-  .solution-row:nth-of-type(even) .text-col {
-    order: 2;
-  }
-  .solution-row:nth-of-type(even) .img-col {
-    order: 1;
-  }
+.solution-row.flip .solution-copy {
+  order: 2;
 }
 
-.solution-img {
+.solution-row.flip .solution-media {
+  order: 1;
+}
+
+.solution-copy h2 {
+  margin-bottom: 0.55em;
+}
+
+.solution-photo {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-raised);
+}
+
+.solution-photo img {
   width: 100%;
-  height: 300px;
+  aspect-ratio: 16 / 10.5;
   object-fit: cover;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.solution-title {
-  color: var(--brand-blue);
-  border-bottom: 2px solid var(--border-muted);
-  padding-bottom: 10px;
-  margin-bottom: 20px;
+/* the one consistent photo treatment: a whisper of brand navy */
+.solution-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 49, 109, 0.12);
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .solution-list {
-  list-style-type: square;
-  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.solution-list li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text-secondary);
+}
+
+.solution-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-accent);
+}
+
+.solution-list strong {
+  color: var(--text-primary);
+}
+
+/* ---------- Efficiency diagram ---------- */
+
+.efficiency-diagram {
+  margin: 0;
+  background: var(--bg-widget);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(18px, 2.5vw, 30px) clamp(14px, 2vw, 24px) 14px;
+}
+
+.efficiency-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.efficiency-diagram .grid {
+  stroke: var(--border-muted);
+  stroke-width: 1;
+}
+
+.efficiency-diagram .axis {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.efficiency-diagram .window {
+  fill: rgba(14, 165, 233, 0.08);
+}
+
+.efficiency-diagram .curve {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.efficiency-diagram .curve.primary {
+  stroke: var(--brand-blue);
+}
+
+.efficiency-diagram .curve.secondary {
+  stroke: var(--brand-accent);
+}
+
+.efficiency-diagram .drop {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.efficiency-diagram .marker-ring {
+  fill: none;
+  stroke: var(--brand-accent);
+  stroke-width: 1.5;
+}
+
+.efficiency-diagram .marker {
+  fill: var(--brand-blue);
+}
+
+.efficiency-diagram .label {
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.efficiency-diagram .label.navy {
+  fill: var(--brand-blue);
+}
+
+.efficiency-diagram .label.muted {
+  fill: var(--text-faint);
+}
+
+.efficiency-diagram .label.accent {
+  fill: var(--accent-text);
+  font-size: 12px;
+}
+
+.efficiency-diagram figcaption {
   margin-top: 10px;
+  padding: 0 6px 4px;
+  font-size: 0.82rem;
+  color: var(--text-faint);
 }
 
-.cta-block {
-  background-color: var(--brand-blue);
-  color: white;
-  text-align: center;
-  padding: 60px;
-  border-top: 4px solid white;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
+/* ---------- Responsive ---------- */
 
-.cta-block h2 {
-  color: white;
-  margin-top: 0;
-}
-
-.cta-block p {
-  margin-bottom: 2rem;
-  color: white;
-  font-size: 1.1rem;
+@media (max-width: 920px) {
+  .solution-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .solution-row.flip .solution-copy {
+    order: 1;
+  }
+  .solution-row.flip .solution-media {
+    order: 2;
+  }
 }
