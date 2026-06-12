@@ -4,19 +4,61 @@ import BrowserFrame from "../components/BrowserFrame";
 import CtaBand from "../components/CtaBand";
 import "./Solutions.css";
 
-const CHAPTERS = [
+const STAGES = [
   {
-    id: "modeling",
+    id: "monitor",
     num: "01",
-    kicker: "Modeling",
-    title: "Electrolysis stack modeling",
-    pill: "Stack modeling",
-    summary: "A living reference for what your hardware should be doing.",
-    body: "We develop high-precision machine learning models that capture the electrochemical, thermal and fluid-dynamic behaviour of electrolysis stacks — cell by cell, under any load.",
+    kicker: "Real-time health",
+    title: "Monitor",
+    summary: "Every cell of the stack, watched in real time.",
+    body: "Stack health is tracked through an aggregate of live values — voltage, temperature, efficiency — so potential faults and degradation risks are detected as they emerge, not at the next inspection.",
     specs: [
-      ["Thermal management", "predicting hotspots and optimizing cooling strategies."],
-      ["Performance analysis", "voltage–current characteristics under varying loads."],
-      ["Degradation tracking", "the health of membranes and electrodes over time."],
+      ["Live stack health", "voltage, temperature and efficiency, aggregated per cell."],
+      ["Fault detection", "potential faults flagged in real time."],
+      ["Degradation risks", "early indicators surfaced before they become damage."],
+    ],
+    media: (
+      <BrowserFrame
+        src="/images/software.png"
+        alt="The Splitter dashboard tracking live stack health, cell condition and maintenance suggestions"
+      />
+    ),
+    photo: false,
+    caption: "The Splitter control room — stack health, live.",
+  },
+  {
+    id: "model",
+    num: "02",
+    kicker: "Optimal load",
+    title: "Model",
+    summary: "Run on cheap renewables — without paying for it in degradation.",
+    body: "Energy prices swing with the wind and sun, and chasing them blindly damages electrolyser cells. Our models suggest optimal load profiles that capture cheap renewable energy without driving excessive degradation — a step beyond reactive operation.",
+    specs: [
+      ["Load profiles", "run harder when energy is cheap, spare the stack when it isn't."],
+      ["Degradation aware", "every suggestion weighs production value against cell wear."],
+      ["Beyond reactive", "decisions made before damage, not after alarms."],
+    ],
+    media: (
+      <img
+        src="/images/wind-energy.jpg"
+        alt="A wind farm under a blue sky — the fluctuating renewable energy that drives electrolysis"
+        loading="lazy"
+      />
+    ),
+    photo: true,
+    caption: "Cheap renewable supply sets the opportunity; the model sets the load.",
+  },
+  {
+    id: "forecast",
+    num: "03",
+    kicker: "Planned maintenance",
+    title: "Forecast",
+    summary: "Maintenance that is planned, not suffered.",
+    body: "The system plans what is maintained and when, based on where degradation is heading. Downtime shrinks, maintenance costs fall, and the cost-effectiveness of electrolysis improves with them.",
+    specs: [
+      ["What and when", "interventions planned around predicted component health."],
+      ["Less downtime", "service scheduled on your terms — downtime is expensive."],
+      ["Cheaper hydrogen", "longer-lived stacks and lower maintenance costs per kilogram."],
     ],
     media: (
       <img
@@ -26,56 +68,9 @@ const CHAPTERS = [
       />
     ),
     photo: true,
-    caption: "A PEM electrolyser stack in its test bay.",
-  },
-  {
-    id: "maintenance",
-    num: "02",
-    kicker: "Maintenance",
-    title: "Predictive maintenance",
-    pill: "Predictive maintenance",
-    summary: "Service on your schedule — not the stack's.",
-    body: "Real-time sensor data flows through anomaly-detection models that recognize the patterns of early-stage faults — so intervention happens before failure, not after.",
-    specs: [
-      ["Anomaly detection", "live telemetry scored against learned baselines."],
-      ["Early warnings", "emerging faults surfaced while they are still cheap to fix."],
-      ["Longer lifespans", "less downtime, more life from the most expensive components."],
-    ],
-    media: (
-      <BrowserFrame
-        src="/images/software.png"
-        alt="The Splitter dashboard ranking maintenance suggestions next to live cell health data"
-      />
-    ),
-    photo: false,
-    caption: "The Splitter control room — maintenance suggestions ranked by urgency.",
-  },
-  {
-    id: "optimization",
-    num: "03",
-    kicker: "Optimization",
-    title: "Operational optimization",
-    pill: "Operational optimization",
-    summary: "The operating point where output, energy and longevity meet.",
-    body: "Our models identify the operating parameters that balance hydrogen production efficiency with energy consumption — minimizing standard OPEX while meeting output expectations.",
-    specs: [
-      ["Efficiency mapping", "hydrogen output versus energy draw, across the whole envelope."],
-      ["Load strategy", "when to push the stack, and when to spare it."],
-      ["OPEX control", "production targets met for less energy."],
-    ],
-    media: (
-      <img
-        src="/images/wind-energy.jpg"
-        alt="A wind farm under a blue sky — the renewable energy that drives green hydrogen production"
-        loading="lazy"
-      />
-    ),
-    photo: true,
-    caption: "Renewable supply sets the rhythm — the models set the operating point.",
+    caption: "The asset itself — a PEM electrolyser stack in its test bay.",
   },
 ];
-
-const LOOP = ["Sense", "Model", "Predict", "Optimize"];
 
 function jumpTo(e, id) {
   e.preventDefault();
@@ -94,68 +89,60 @@ function Solutions() {
     <div>
       <PageHeader
         eyebrow="Solutions"
-        title="Models built for the hydrogen industry"
-        lede="Advanced machine learning and predictive analytics, applied to the systems that make green hydrogen possible."
+        title="Monitor. Model. Forecast."
+        lede="Splitter is a machine-learning powered predictive maintenance system for PEM electrolysis — real-time, actionable insight into electrolyser performance, in three stages."
       >
-        <nav className="solution-jump" aria-label="Solutions on this page">
-          {CHAPTERS.map((c) => (
-            <a key={c.id} href={`#${c.id}`} onClick={(e) => jumpTo(e, c.id)}>
-              <b>{c.num}</b>
-              {c.pill}
+        <nav className="solution-jump" aria-label="Stages on this page">
+          {STAGES.map((s) => (
+            <a key={s.id} href={`#${s.id}`} onClick={(e) => jumpTo(e, s.id)}>
+              <b>{s.num}</b>
+              {s.title}
             </a>
           ))}
         </nav>
       </PageHeader>
 
-      <div className="loop-strip">
-        <div className="container loop-inner">
-          <span className="loop-label">One loop</span>
-          {LOOP.map((step, i) => (
-            <React.Fragment key={step}>
-              <span className="loop-step">
-                <b>{i + 1}</b>
-                {step}
-              </span>
-              {i < LOOP.length - 1 && (
-                <span className="loop-arrow" aria-hidden="true">
-                  →
-                </span>
-              )}
-            </React.Fragment>
-          ))}
+      <div className="context-strip">
+        <div className="container context-inner">
+          <span className="context-label">Why it matters</span>
+          <p>
+            <b>920 million tonnes of CO₂ a year</b> — hydrogen production
+            out-emits Germany. Electrolysis is the only clean alternative, but
+            stacks degrade unpredictably and downtime is expensive.
+          </p>
         </div>
       </div>
 
-      {CHAPTERS.map((c, i) => (
+      {STAGES.map((s, i) => (
         <section
           className={`chapter${i % 2 ? " alt" : ""}`}
-          id={c.id}
-          key={c.id}
+          id={s.id}
+          key={s.id}
         >
           <div className="container">
             <header className="chapter-head">
               <span className="chapter-num" aria-hidden="true">
-                {c.num}
+                {s.num}
               </span>
               <div>
-                <span className="eyebrow">{c.kicker}</span>
-                <h2>{c.title}</h2>
-                <p className="chapter-summary">{c.summary}</p>
+                <span className="eyebrow">{s.kicker}</span>
+                <h2>{s.title}</h2>
+                <p className="chapter-summary">{s.summary}</p>
               </div>
             </header>
 
             <div className={`chapter-body${i % 2 ? " flip" : ""}`}>
               <figure className="chapter-media">
-                <div className={c.photo ? "photo-box" : "frame-box"}>
-                  {c.media}
+                <div className={s.photo ? "photo-box" : "frame-box"}>
+                  {s.media}
                 </div>
-                <figcaption className="media-caption">{c.caption}</figcaption>
+                <figcaption className="media-caption">{s.caption}</figcaption>
               </figure>
 
               <div className="chapter-detail">
-                <p>{c.body}</p>
+                <p>{s.body}</p>
                 <dl className="spec-list">
-                  {c.specs.map(([term, desc]) => (
+                  {s.specs.map(([term, desc]) => (
                     <div key={term}>
                       <dt>{term}</dt>
                       <dd>{desc}</dd>
@@ -169,8 +156,8 @@ function Solutions() {
       ))}
 
       <CtaBand
-        title="Interested in Splitter?"
-        text="Connect with our team to learn more about our modeling approach and explore collaboration opportunities."
+        title="Run longer. Fail less."
+        text="We make electrolyser plants produce cheaper hydrogen — and we aim to pilot Splitter on a 2.5 MW offshore-connected PEM platform. Connect with the team to explore collaboration."
         actionText="Get in touch"
         actionTo="/about/#contact"
       />

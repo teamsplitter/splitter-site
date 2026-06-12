@@ -38,47 +38,41 @@
   box-shadow: var(--shadow-card);
 }
 
-/* ---------- Loop strip ---------- */
+/* ---------- Context strip (the why) ---------- */
 
-.loop-strip {
+.context-strip {
   background: var(--bg-widget);
   border-bottom: 1px solid var(--border-muted);
 }
 
-.loop-inner {
+.context-inner {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: clamp(12px, 2.2vw, 24px);
+  gap: 8px clamp(16px, 2.5vw, 32px);
   padding-top: 16px;
   padding-bottom: 16px;
 }
 
-.loop-label {
+.context-label {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-faint);
-  margin-right: clamp(4px, 1.5vw, 18px);
+  white-space: nowrap;
 }
 
-.loop-step {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  font-weight: 600;
-  color: var(--brand-blue);
+.context-inner p {
+  margin: 0;
   font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 88ch;
 }
 
-.loop-step b {
-  color: var(--accent-text);
-  font-size: 0.76rem;
-}
-
-.loop-arrow {
-  color: var(--border-strong);
+.context-inner b {
+  color: var(--brand-blue);
+  font-weight: 700;
 }
 
 /* ---------- Chapters ---------- */
