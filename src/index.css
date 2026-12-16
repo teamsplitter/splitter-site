@@ -447,6 +447,13 @@ ul {
   .mobile-nav.open {
     display: block;
   }
+  /* phones and small tablets: header scrolls away with the page */
+  .site-header {
+    position: static;
+  }
+  [id] {
+    scroll-margin-top: 16px;
+  }
 }
 
 /* ---------- Page header (Solutions / About) ----------
