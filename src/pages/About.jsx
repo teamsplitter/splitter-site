@@ -55,6 +55,24 @@ const TEAM = [
   },
 ];
 
+const FORMER_MEMBERS = [
+  {
+    name: "Trisztan Horvath",
+    role: "Founder & Chemical Engineer",
+    linkedinUrl: "https://www.linkedin.com/in/trisztan-horvath-a66216247/",
+  },
+  {
+    name: "Alexandru Udrea",
+    role: "Mechanical Engineer",
+    linkedinUrl: "https://www.linkedin.com/in/alexandru-udrea-933756272/",
+  },
+  {
+    name: "Rafael Marques Isakov",
+    role: "Business Strategist",
+    linkedinUrl: "https://www.linkedin.com/in/rafael-isakov/",
+  },
+];
+
 function About() {
   useEffect(() => {
     document.title = "About Us • Splitter";
@@ -93,6 +111,24 @@ function About() {
             {TEAM.map((member) => (
               <TeamMember key={member.name} {...member} />
             ))}
+          </div>
+
+          <div className="former-members">
+            <h3>Former members</h3>
+            <ul>
+              {FORMER_MEMBERS.map((m) => (
+                <li key={m.name}>
+                  <a
+                    href={m.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {m.name}
+                  </a>
+                  , {m.role}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
