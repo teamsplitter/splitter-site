@@ -73,6 +73,26 @@ const FORMER_MEMBERS = [
   },
 ];
 
+const AWARDS = [
+  {
+    title: "EuroTeQaThon 2026",
+    text: "Splitter represented TU/e at the EuroTeQaThon 2026, the international final of the EuroTeQ Collider, hosted at DTU in Copenhagen. Competing against teams from TUM, EPFL, DTU, École Polytechnique and TalTech, we were one of three winning teams and were awarded a €1000 prize.",
+    imageSrc: "/images/euroteqathon.jpg",
+    link: "https://euroteq.eurotech-universities.eu/news/euroteqathon-concludes-with-inspiring-student-solutions-for-sustainable-futures/",
+    linkText: "Read the EuroTeQ article",
+    imageAlt:
+      "The Splitter team on stage holding their EuroTeQaThon 2026 award",
+  },
+  {
+    title: "LeapSprong Demo-Day",
+    text: "At the LeapSprong Demo-Day at the Energy Transition Campus Amsterdam, we won the University Challenge Team Audience Award. Beyond the award, what stood out most was the opportunity to connect with so many brilliant people working across the energy space, from industry leaders to fellow founders.",
+    imageSrc: "/images/leapsprong.jpg",
+    link: "https://www.leapsprong.com/report-out-2025-2026",
+    linkText: "See the LeapSprong report",
+    imageAlt: "Splitter team members receiving the LeapSprong Audience Award",
+  },
+];
+
 function About() {
   useEffect(() => {
     document.title = "About Us • Splitter";
@@ -157,6 +177,41 @@ function About() {
         <span className="campus-caption">
           Eindhoven University of Technology campus
         </span>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <h2 className="awards-title">Awards</h2>
+          <div className="awards-grid">
+            {AWARDS.map((a) => (
+              <article className="award-card" key={a.title}>
+                <img src={a.imageSrc} alt={a.imageAlt} loading="lazy" />
+                <div className="award-body">
+                  <h3>{a.title}</h3>
+                  <p>{a.text}</p>
+                  <a
+                    className="award-link"
+                    href={a.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {a.linkText}
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                      <path
+                        d="M2.5 9.5 9.5 2.5M4.5 2.5h5v5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="section bg-light">

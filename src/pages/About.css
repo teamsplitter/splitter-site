@@ -186,6 +186,64 @@
   padding: 0 var(--gutter);
 }
 
+/* ---------- Awards ---------- */
+
+.awards-title {
+  margin-bottom: clamp(20px, 2.8vw, 32px);
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.award-card {
+  background: var(--bg-widget);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.award-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.award-body {
+  padding: 20px 22px 24px;
+}
+
+.award-body h3 {
+  margin-bottom: 8px;
+}
+
+.award-body p {
+  margin: 0 0 14px;
+  font-size: 0.97rem;
+  color: var(--text-secondary);
+}
+
+.award-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.award-link svg {
+  width: 11px;
+  height: 11px;
+}
+
+.award-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Mission + contact ---------- */
 
 .mission-grid {
@@ -248,7 +306,8 @@
   .team-member {
     flex-basis: calc((100% - 22px) / 2);
   }
-  .mission-grid {
+  .mission-grid,
+  .awards-grid {
     grid-template-columns: 1fr;
   }
   .contact-card {
