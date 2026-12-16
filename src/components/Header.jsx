@@ -16,7 +16,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="container header-content">
-        <Link to="/" className="logo" aria-label="Splitter — home">
+        <Link to="/" className="logo" aria-label="Splitter home">
           <img src="/images/logo.png" alt="Splitter" />
         </Link>
 

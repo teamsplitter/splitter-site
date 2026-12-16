@@ -155,7 +155,7 @@ function About() {
               supply of it. The issue is, the majority of global hydrogen
               production stems from fossil fuels, creating carbon emissions and
               harming the environment. Electrolysis serves as a promising
-              alternative, generating hydrogen from water — but it relies on
+              alternative, generating hydrogen from water, but it relies on
               complex systems that degrade unpredictably and are difficult to
               monitor in real time.
             </p>

@@ -1,5 +1,5 @@
 /* ============================================================
-   SPLITTER — design system
+   SPLITTER design system
    Light, engineered calm. Navy anchors, sky accents, one voice.
    ============================================================ */
 
@@ -7,7 +7,7 @@
   /* Colors */
   --bg-canvas: #f7f9fc;
   --bg-widget: #ffffff;
-  --bg-tint: #e8eff8; /* navy-tinted band — between canvas and brand */
+  --bg-tint: #e8eff8; /* navy-tinted band, between canvas and brand */
   --border-muted: #e3e9f1;
   --border-strong: #cfd9e6;
 
@@ -235,7 +235,7 @@ ul {
   transform: translateY(0.5px);
 }
 
-/* navy — primary on light surfaces */
+/* navy: primary on light surfaces */
 .btn-primary {
   background-color: var(--brand-blue);
   color: #fff;
@@ -247,7 +247,7 @@ ul {
   box-shadow: 0 10px 24px -10px rgba(17, 49, 109, 0.45);
 }
 
-/* white — primary on navy surfaces */
+/* white: primary on navy surfaces */
 .btn-light {
   background-color: #fff;
   color: var(--brand-blue);

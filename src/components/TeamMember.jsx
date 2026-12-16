@@ -45,7 +45,7 @@ function TeamMember({ name, role, linkedinUrl, imageSrc }) {
       href={linkedinUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${name} — ${role}, on LinkedIn`}
+      aria-label={`${name}, ${role}, on LinkedIn`}
     >
       {body}
     </a>
