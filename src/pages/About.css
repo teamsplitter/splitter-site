@@ -327,8 +327,33 @@
 }
 
 @media (max-width: 540px) {
+  .team-grid {
+    gap: 12px;
+  }
   .team-member {
-    flex-basis: 100%;
-    max-width: 420px;
+    flex-basis: calc((100% - 12px) / 2);
+  }
+  .team-member-meta {
+    padding: 12px 12px 14px;
+  }
+  .member-name {
+    font-size: 0.98rem;
+  }
+  .member-role {
+    font-size: 0.84rem;
+    margin-bottom: 8px;
+  }
+  .member-link {
+    font-size: 0.8rem;
+  }
+  .team-member-initials {
+    font-size: 2.2rem;
+  }
+  .former-members ul {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .former-members li:not(:last-child)::after {
+    content: none;
   }
 }
