@@ -57,9 +57,13 @@ function Header() {
               {l.label}
             </NavLink>
           ))}
-          <NavLink to="/about/#contact" className="nav-link" onClick={close}>
+          <Link
+            to="/about/#contact"
+            className="btn btn-light mobile-nav-cta"
+            onClick={close}
+          >
             Get in touch
-          </NavLink>
+          </Link>
         </nav>
       </div>
     </header>

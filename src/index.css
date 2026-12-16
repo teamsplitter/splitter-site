@@ -425,6 +425,12 @@ ul {
   color: var(--sky-on-navy);
 }
 
+/* same white button as the desktop nav, full width in the menu */
+.mobile-nav-cta {
+  margin-top: 10px;
+  width: 100%;
+}
+
 @media (max-width: 820px) {
   .header-content {
     height: 64px;
