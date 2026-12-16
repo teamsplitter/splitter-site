@@ -141,6 +141,15 @@ ul {
   color: #fff;
 }
 
+/* inverted highlight on navy surfaces */
+.hero ::selection,
+.cta-panel ::selection,
+.site-footer ::selection,
+.mobile-nav ::selection {
+  background: #fff;
+  color: var(--brand-blue);
+}
+
 /* ---------- Layout helpers ---------- */
 
 .container {
