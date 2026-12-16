@@ -65,6 +65,7 @@ function Home() {
           <figure className="feature-photo">
             <img
               src="/images/euroteqathon-pitch.jpg"
+              title="Charlie pitching Splitter at the EuroTeQaThon 2026"
               alt="Charlie Johnston presenting Splitter's live stack telemetry on stage at the EuroTeQaThon 2026"
               loading="lazy"
             />

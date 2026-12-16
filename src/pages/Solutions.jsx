@@ -28,6 +28,7 @@ const STAGES = [
       />
     ),
     box: "frame",
+    hint: "The Splitter dashboard, monitoring Stack 2 live",
   },
   {
     id: "model",
@@ -56,6 +57,7 @@ const STAGES = [
       />
     ),
     box: "photo",
+    hint: "Visiting the Phynix electrolysis platform in Eemshaven",
   },
   {
     id: "forecast",
@@ -84,6 +86,7 @@ const STAGES = [
       />
     ),
     box: "shot",
+    hint: "Maintenance suggestions from the Splitter dashboard",
   },
 ];
 
@@ -143,7 +146,7 @@ function Solutions() {
 
             <div className={`chapter-body${i % 2 ? " flip" : ""}`}>
               <figure className="chapter-media">
-                <div className={`${s.box}-box`}>
+                <div className={`${s.box}-box`} title={s.hint}>
                   {s.media}
                 </div>
               </figure>

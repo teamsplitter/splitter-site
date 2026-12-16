@@ -171,6 +171,7 @@ function About() {
       <section className="photo-band">
         <img
           src="/images/team-photo.jpg"
+          title="The Splitter team at GroeneWaterstofHuisNL 2026"
           alt="Five members of the Splitter team at GroeneWaterstofHuisNL 2026"
           loading="lazy"
         />
