@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import PageHeader from "../components/PageHeader";
 import TeamMember from "../components/TeamMember";
+import { initials } from "../lib/initials";
 import "./About.css";
 
 const TEAM = [
@@ -50,9 +51,15 @@ function About() {
       >
         <div className="header-avatars">
           <span className="avatars" aria-hidden="true">
-            {TEAM.map((m) => (
-              <img key={m.name} src={m.imageSrc} alt="" />
-            ))}
+            {TEAM.map((m) =>
+              m.imageSrc ? (
+                <img key={m.name} src={m.imageSrc} alt="" />
+              ) : (
+                <span key={m.name} className="avatar-initials">
+                  {initials(m.name)}
+                </span>
+              ),
+            )}
           </span>
           <span className="note">
             Five engineers &amp; strategists · TU Eindhoven

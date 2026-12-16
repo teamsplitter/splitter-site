@@ -465,7 +465,20 @@ ul {
   background: var(--bg-tint);
 }
 
-.header-avatars .avatars img + img {
+.header-avatars .avatar-initials {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2.5px solid var(--bg-tint);
+  background: var(--brand-blue);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.header-avatars .avatars > * + * {
   margin-left: -12px;
 }
 
