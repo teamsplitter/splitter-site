@@ -55,6 +55,9 @@ const TEAM = [
   },
 ];
 
+const JOIN_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScTZlqu7F2EkO7piDrE9N5xkvs4NTwttPqa9670gJ3hZb5sPw/viewform";
+
 const FORMER_MEMBERS = [
   {
     name: "Trisztan Horvath",
@@ -164,6 +167,25 @@ function About() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="join-card">
+            <div>
+              <h3>Join the team</h3>
+              <p>
+                We're recruiting TU/e students to join Splitter. We're
+                especially looking for chemical engineers, but students from
+                other disciplines are welcome to apply too.
+              </p>
+            </div>
+            <a
+              className="btn btn-primary"
+              href={JOIN_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Apply to join
+            </a>
           </div>
         </div>
       </section>
