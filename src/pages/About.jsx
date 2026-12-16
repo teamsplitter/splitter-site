@@ -83,7 +83,22 @@ function About() {
       <PageHeader
         eyebrow="About us"
         title="The team behind Splitter"
-        lede="We are a dedicated team of engineering students focused on the future of sustainable energy through advanced modeling of electrolysis stacks."
+        lede={
+          <>
+            We are a dedicated team of engineering students focused on the
+            future of sustainable energy through advanced modeling of
+            electrolysis stacks. Splitter started in the Energy Transition track
+            of TU/e's Honors Academy, and we're now heading a collaboration with{" "}
+            <a
+              href="https://phynix.now/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Phynix – Fire from Water
+            </a>
+            .
+          </>
+        }
       >
         <div className="header-avatars">
           <span className="avatars" aria-hidden="true">

@@ -186,6 +186,18 @@ ul {
   max-width: 60ch;
 }
 
+.lede a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(3, 105, 161, 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s var(--ease);
+}
+
+.lede a:hover {
+  text-decoration-color: currentColor;
+}
+
 .text-link {
   font-weight: 600;
   color: var(--accent-text);
