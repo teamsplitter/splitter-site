@@ -225,10 +225,8 @@
 }
 
 .contact-card dt {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--text-faint);
   margin-bottom: 3px;
 }
