@@ -23,11 +23,11 @@ const STAGES = [
     ],
     media: (
       <BrowserFrame
-        src="/images/software.png"
+        src="/images/dashboard.jpg"
         alt="The Splitter dashboard showing live stack health, cell condition and maintenance suggestions"
       />
     ),
-    photo: false,
+    box: "frame",
   },
   {
     id: "model",
@@ -50,12 +50,12 @@ const STAGES = [
     ],
     media: (
       <img
-        src="/images/wind-energy.jpg"
-        alt="Wind turbines generating renewable energy"
+        src="/images/site-visit.jpg"
+        alt="The Splitter team visiting the Phynix electrolysis platform in Eemshaven, with wind turbines behind"
         loading="lazy"
       />
     ),
-    photo: true,
+    box: "photo",
   },
   {
     id: "forecast",
@@ -78,12 +78,12 @@ const STAGES = [
     ],
     media: (
       <img
-        src="/images/hero-1.jpg"
-        alt="An industrial electrolyser stack in a test hall"
+        src="/images/maintenance-suggestions.jpg"
+        alt="Maintenance suggestions in the Splitter dashboard, such as replacing a degrading cell within a month and scheduled membrane checks in three months"
         loading="lazy"
       />
     ),
-    photo: true,
+    box: "shot",
   },
 ];
 
@@ -143,7 +143,7 @@ function Solutions() {
 
             <div className={`chapter-body${i % 2 ? " flip" : ""}`}>
               <figure className="chapter-media">
-                <div className={s.photo ? "photo-box" : "frame-box"}>
+                <div className={`${s.box}-box`}>
                   {s.media}
                 </div>
               </figure>

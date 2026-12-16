@@ -576,9 +576,10 @@ ul {
   color: var(--text-faint);
 }
 
+/* captured at 1440×855 so the frame matches the photo boxes beside it */
 .browser-frame img {
   width: 100%;
-  aspect-ratio: 3024 / 1574;
+  aspect-ratio: 1800 / 1069;
   object-fit: cover;
 }
 

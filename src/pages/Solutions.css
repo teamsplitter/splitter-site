@@ -149,6 +149,19 @@
   object-fit: cover;
 }
 
+/* zoomed dashboard crop */
+.shot-box {
+  background: #fff;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+}
+
+.shot-box img {
+  width: 100%;
+}
+
 /* the one consistent photo treatment: a whisper of brand navy */
 .photo-box::after {
   content: "";
