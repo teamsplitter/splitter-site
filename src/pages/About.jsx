@@ -168,15 +168,12 @@ function About() {
         </div>
       </section>
 
-      <section className="campus-band" aria-label="Eindhoven University of Technology campus">
+      <section className="photo-band">
         <img
-          src="/images/hero-2.jpg"
-          alt="The Eindhoven University of Technology campus on a clear day"
+          src="/images/team-photo.jpg"
+          alt="Five members of the Splitter team at GroeneWaterstofHuisNL 2026"
           loading="lazy"
         />
-        <span className="campus-caption">
-          Eindhoven University of Technology campus
-        </span>
       </section>
 
       <section className="section">
