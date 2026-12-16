@@ -9,7 +9,7 @@ const BENEFITS = [
   {
     title: "Innovation",
     description:
-      "Leveraging the latest in computational management and machine learning to model what stacks will do — not just what they did.",
+      "Using the latest in computational modeling and machine learning to predict how stacks will perform over time.",
   },
   {
     title: "Reliability",
@@ -32,9 +32,9 @@ function Home() {
     <div>
       <Hero
         image="/images/hero-1.jpg"
-        eyebrow="Predictive maintenance for PEM electrolysis"
+        eyebrow="Predictive maintenance for green hydrogen production"
         title="Intelligent monitoring for electrolysis stacks"
-        text="Splitter builds advanced simulation and modeling solutions that optimize hydrogen production efficiency — and extend the life of the hardware behind it."
+        text="Team Splitter creates advanced simulation and modeling solutions to optimize hydrogen production efficiency and longevity."
         primaryAction={{ text: "View our solutions", link: "/solutions/" }}
         secondaryAction={{ text: "About the team", link: "/about/" }}
       />
@@ -43,7 +43,7 @@ function Home() {
         <div className="container feature-grid">
           <div className="feature-copy">
             <span className="eyebrow">What we do</span>
-            <h2>Precision engineering, made visible</h2>
+            <h2>Precision engineering</h2>
             <p>
               We're designing robust stack management technology that provides
               a real-time virtual representation of physical electrolysis
@@ -75,8 +75,7 @@ function Home() {
       <section className="section bg-light">
         <div className="container">
           <div className="benefits-head">
-            <span className="eyebrow">Why partner with us</span>
-            <h2>Built for operators, not demos</h2>
+            <h2>Why partner with us?</h2>
           </div>
           <div className="benefits-grid">
             {BENEFITS.map((b, i) => (

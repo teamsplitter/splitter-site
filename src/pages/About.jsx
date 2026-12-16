@@ -140,7 +140,7 @@ function About() {
           loading="lazy"
         />
         <span className="campus-caption">
-          Eindhoven University of Technology — where Splitter is built
+          Eindhoven University of Technology campus
         </span>
       </section>
 
