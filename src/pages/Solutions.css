@@ -210,7 +210,8 @@
   .chapter-num {
     font-size: clamp(40px, 10vw, 56px);
   }
-  .chapter-body {
+  .chapter-body,
+  .chapter-body.flip {
     grid-template-columns: 1fr;
     gap: 26px;
   }
