@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
-import BrowserFrame from "../components/BrowserFrame";
 import CtaBand from "../components/CtaBand";
 import "./Home.css";
 
@@ -63,12 +62,13 @@ function Home() {
               </span>
             </Link>
           </div>
-          <div className="feature-media">
-            <BrowserFrame
-              src="/images/software.png"
-              alt="The Splitter monitoring dashboard showing live stack telemetry, cell health and maintenance suggestions"
+          <figure className="feature-photo">
+            <img
+              src="/images/euroteqathon-pitch.jpg"
+              alt="Charlie Johnston presenting Splitter's live stack telemetry on stage at the EuroTeQaThon 2026"
+              loading="lazy"
             />
-          </div>
+          </figure>
         </div>
       </section>
 

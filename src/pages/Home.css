@@ -74,6 +74,30 @@
   align-items: center;
 }
 
+.feature-photo {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-raised);
+}
+
+.feature-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* same navy whisper as the Solutions photos */
+.feature-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 49, 109, 0.12);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
 .feature-copy .text-link {
   margin-top: 6px;
 }
