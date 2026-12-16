@@ -4,36 +4,54 @@ import TeamMember from "../components/TeamMember";
 import { initials } from "../lib/initials";
 import "./About.css";
 
+// TODO: photo and LinkedIn for Karan.
+
 const TEAM = [
   {
-    name: "Alexandru Udrea",
-    role: "Mechanical Engineer",
-    linkedinUrl: "https://www.linkedin.com/in/alexandru-udrea-933756272/",
-    imageSrc: "/images/team/member-1.jpg",
+    name: "Thomas Christmas",
+    role: "Team Lead",
+    linkedinUrl: "https://www.linkedin.com/in/thomas-christmas-553a90285/",
+    imageSrc: "/images/team/thomas.jpg",
   },
   {
     name: "Charlie Johnston",
-    role: "Software Developer",
+    role: "Technical Lead",
     linkedinUrl: "https://www.linkedin.com/in/charliej2005/",
-    imageSrc: "/images/team/member-2.jpg",
+    imageSrc: "/images/team/charlie.jpg",
   },
   {
-    name: "Thomas Christmas",
-    role: "Software Developer",
-    linkedinUrl: "https://www.linkedin.com/in/thomas-christmas-553a90285/",
-    imageSrc: "/images/team/member-4.jpg",
+    name: "Varvara Tolmach",
+    role: "Data Scientist",
+    linkedinUrl: "https://www.linkedin.com/in/varvara-tolmach-198877353/",
+    imageSrc: "/images/team/varvara.jpg",
   },
   {
-    name: "Trisztan Horvath",
-    role: "Chemical Engineer",
-    linkedinUrl: "https://www.linkedin.com/in/trisztan-horvath-a66216247/",
-    imageSrc: "/images/team/member-5.jpg",
+    name: "Zeynep Er",
+    role: "Mechanical Engineer",
+    linkedinUrl: "https://www.linkedin.com/in/zeynep-e-51569228b/",
+    imageSrc: "/images/team/zeynep.jpg",
   },
   {
-    name: "Rafael Isakov",
-    role: "Business Strategist",
-    linkedinUrl: "https://www.linkedin.com/in/rafael-isakov/",
-    imageSrc: "/images/team/member-6.jpg",
+    name: "Benjamin Erdei",
+    role: "Mechanical Engineer",
+    linkedinUrl: "https://www.linkedin.com/in/benjamin-erdei-a2a8851bb/",
+    imageSrc: "/images/team/benjamin.jpg",
+  },
+  {
+    name: "Karan Pandey",
+    role: "Mechanical Engineer",
+  },
+  {
+    name: "Joseph Tham",
+    role: "Mechanical Engineer",
+    linkedinUrl: "https://www.linkedin.com/in/joseph-tham-779005357/",
+    imageSrc: "/images/team/joseph.jpg",
+  },
+  {
+    name: "Leonardo Charalambous",
+    role: "Industrial Engineer",
+    linkedinUrl: "https://www.linkedin.com/in/leonardo-charalambous-3a8aba28b/",
+    imageSrc: "/images/team/leonardo.jpg",
   },
 ];
 
@@ -61,9 +79,7 @@ function About() {
               ),
             )}
           </span>
-          <span className="note">
-            Five engineers &amp; strategists · TU Eindhoven
-          </span>
+          <span className="note">Eight members · TU Eindhoven</span>
         </div>
       </PageHeader>
 
