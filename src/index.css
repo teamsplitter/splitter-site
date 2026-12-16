@@ -688,6 +688,14 @@ ul {
   }
 }
 
+/* phones: panel call-to-action buttons span the full width, like the hero's */
+@media (max-width: 540px) {
+  .cta-panel .btn,
+  .join-card .btn {
+    width: 100%;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

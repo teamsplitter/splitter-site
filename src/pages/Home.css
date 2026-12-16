@@ -159,6 +159,18 @@
 
 /* ---------- Responsive ---------- */
 
+/* phones: hero buttons stack at full width */
+@media (max-width: 540px) {
+  .hero-actions {
+    flex-direction: column;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 @media (max-width: 920px) {
   .feature-grid {
     grid-template-columns: 1fr;
