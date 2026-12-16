@@ -2,7 +2,7 @@
 
 .hero {
   position: relative;
-  min-height: min(82vh, 720px);
+  min-height: min(72vh, 620px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -38,8 +38,8 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-top: clamp(72px, 10vw, 120px);
-  padding-bottom: clamp(72px, 10vw, 120px);
+  padding-top: clamp(56px, 7vw, 88px);
+  padding-bottom: clamp(56px, 7vw, 88px);
 }
 
 .hero-eyebrow {
@@ -105,7 +105,7 @@
 /* ---------- Benefits ---------- */
 
 .benefits-head {
-  margin-bottom: clamp(36px, 5vw, 56px);
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
 
 .benefits-head h2 {
