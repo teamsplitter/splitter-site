@@ -8,67 +8,82 @@ const STAGES = [
   {
     id: "monitor",
     num: "01",
-    kicker: "Real-time health",
     title: "Monitor",
-    summary: "Every cell of the stack, watched in real time.",
-    body: "Stack health is tracked through an aggregate of live values — voltage, temperature, efficiency — so potential faults and degradation risks are detected as they emerge, not at the next inspection.",
+    body: "Our monitoring system tracks the health of each electrolysis stack using an aggregate of live sensor values, including voltage, temperature and efficiency. By processing this data in real time, we can detect potential faults and early signs of degradation as they develop. This enables:",
     specs: [
-      ["Live stack health", "voltage, temperature and efficiency, aggregated per cell."],
-      ["Fault detection", "potential faults flagged in real time."],
-      ["Degradation risks", "early indicators surfaced before they become damage."],
+      [
+        "Stack health tracking",
+        "Following voltage, temperature and efficiency across the stack.",
+      ],
+      ["Fault detection", "Flagging potential faults as soon as they appear."],
+      [
+        "Degradation tracking",
+        "Identifying early signs of membrane and electrode wear.",
+      ],
     ],
     media: (
       <BrowserFrame
         src="/images/software.png"
-        alt="The Splitter dashboard tracking live stack health, cell condition and maintenance suggestions"
+        alt="The Splitter dashboard showing live stack health, cell condition and maintenance suggestions"
       />
     ),
     photo: false,
-    caption: "The Splitter control room — stack health, live.",
   },
   {
     id: "model",
     num: "02",
-    kicker: "Optimal load",
     title: "Model",
-    summary: "Run on cheap renewables — without paying for it in degradation.",
-    body: "Energy prices swing with the wind and sun, and chasing them blindly damages electrolyser cells. Our models suggest optimal load profiles that capture cheap renewable energy without driving excessive degradation — a step beyond reactive operation.",
+    body: "Electricity prices change with the availability of wind and solar power, and following those changes without care can damage electrolyser cells. Our machine learning models are designed to suggest optimal load profiles that make use of cheap renewable energy while keeping degradation under control. This enables:",
     specs: [
-      ["Load profiles", "run harder when energy is cheap, spare the stack when it isn't."],
-      ["Degradation aware", "every suggestion weighs production value against cell wear."],
-      ["Beyond reactive", "decisions made before damage, not after alarms."],
+      [
+        "Load optimization",
+        "Suggesting when to raise or lower load based on energy prices.",
+      ],
+      [
+        "Degradation-aware operation",
+        "Balancing hydrogen output against long-term wear on the stack.",
+      ],
+      [
+        "Lower operating costs",
+        "Reducing OPEX while meeting output expectations.",
+      ],
     ],
     media: (
       <img
         src="/images/wind-energy.jpg"
-        alt="A wind farm under a blue sky — the fluctuating renewable energy that drives electrolysis"
+        alt="Wind turbines generating renewable energy"
         loading="lazy"
       />
     ),
     photo: true,
-    caption: "Cheap renewable supply sets the opportunity; the model sets the load.",
   },
   {
     id: "forecast",
     num: "03",
-    kicker: "Planned maintenance",
     title: "Forecast",
-    summary: "Maintenance that is planned, not suffered.",
-    body: "The system plans what is maintained and when, based on where degradation is heading. Downtime shrinks, maintenance costs fall, and the cost-effectiveness of electrolysis improves with them.",
+    body: "Based on the predicted degradation of the stack, our system helps plan which components should be maintained and when. This approach to predictive maintenance helps in reducing downtime, lowering maintenance costs and extending the lifespan of expensive stack components. This enables:",
     specs: [
-      ["What and when", "interventions planned around predicted component health."],
-      ["Less downtime", "service scheduled on your terms — downtime is expensive."],
-      ["Cheaper hydrogen", "longer-lived stacks and lower maintenance costs per kilogram."],
+      [
+        "Maintenance planning",
+        "Scheduling interventions around predicted component health.",
+      ],
+      [
+        "Reduced downtime",
+        "Avoiding unplanned shutdowns through earlier intervention.",
+      ],
+      [
+        "Cheaper hydrogen",
+        "Longer stack lifetimes and lower maintenance costs per kilogram.",
+      ],
     ],
     media: (
       <img
         src="/images/hero-1.jpg"
-        alt="A PEM electrolyser stack in an industrial test bay"
+        alt="An industrial electrolyser stack in a test hall"
         loading="lazy"
       />
     ),
     photo: true,
-    caption: "The asset itself — a PEM electrolyser stack in its test bay.",
   },
 ];
 
@@ -88,9 +103,8 @@ function Solutions() {
   return (
     <div>
       <PageHeader
-        eyebrow="Solutions"
-        title="Monitor. Model. Forecast."
-        lede="Splitter is a machine-learning powered predictive maintenance system for PEM electrolysis — real-time, actionable insight into electrolyser performance, in three stages."
+        title="Our solutions"
+        lede="Advanced ML models and predictive analytics built for the hydrogen industry. Splitter helps electrolyser plants run longer, fail less and produce cheaper hydrogen."
       >
         <nav className="solution-jump" aria-label="Stages on this page">
           {STAGES.map((s) => (
@@ -106,9 +120,9 @@ function Solutions() {
         <div className="container context-inner">
           <span className="context-label">Why it matters</span>
           <p>
-            <b>920 million tonnes of CO₂ a year</b> — hydrogen production
-            out-emits Germany. Electrolysis is the only clean alternative, but
-            stacks degrade unpredictably and downtime is expensive.
+            Hydrogen production emits around <b>920 million tonnes of CO₂</b>{" "}
+            each year. Electrolysis offers a clean alternative, but electrolyser
+            stacks degrade unpredictably and unplanned downtime is expensive.
           </p>
         </div>
       </div>
@@ -124,11 +138,7 @@ function Solutions() {
               <span className="chapter-num" aria-hidden="true">
                 {s.num}
               </span>
-              <div>
-                <span className="eyebrow">{s.kicker}</span>
-                <h2>{s.title}</h2>
-                <p className="chapter-summary">{s.summary}</p>
-              </div>
+              <h2>{s.title}</h2>
             </header>
 
             <div className={`chapter-body${i % 2 ? " flip" : ""}`}>
@@ -136,7 +146,6 @@ function Solutions() {
                 <div className={s.photo ? "photo-box" : "frame-box"}>
                   {s.media}
                 </div>
-                <figcaption className="media-caption">{s.caption}</figcaption>
               </figure>
 
               <div className="chapter-detail">
@@ -156,8 +165,8 @@ function Solutions() {
       ))}
 
       <CtaBand
-        title="Run longer. Fail less."
-        text="We make electrolyser plants produce cheaper hydrogen — and we aim to pilot Splitter on a 2.5 MW offshore-connected PEM platform. Connect with the team to explore collaboration."
+        title="Interested in Splitter?"
+        text="Connect with our team to learn more about our modeling approach and explore collaboration opportunities."
         actionText="Get in touch"
         actionTo="/about/#contact"
       />

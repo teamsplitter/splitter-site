@@ -109,15 +109,9 @@
 }
 
 .chapter-head h2 {
-  margin-bottom: 0.22em;
+  margin-bottom: 0;
 }
 
-.chapter-summary {
-  margin: 0;
-  font-size: 1.06rem;
-  color: var(--text-secondary);
-  max-width: 54ch;
-}
 
 .chapter-body {
   display: grid;
@@ -167,11 +161,6 @@
   pointer-events: none;
 }
 
-.media-caption {
-  margin-top: 12px;
-  font-size: 0.85rem;
-  color: var(--text-faint);
-}
 
 /* detail column */
 .chapter-detail > p {
