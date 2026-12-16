@@ -542,6 +542,7 @@ ul {
 /* ---------- Browser frame (product shots) ---------- */
 
 .browser-frame {
+  margin: 0;
   background: #fff;
   border: 1px solid var(--border-muted);
   border-radius: var(--radius-lg);
