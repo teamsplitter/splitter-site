@@ -1,67 +1,103 @@
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Hero from "../components/Hero";
+import CtaBand from "../components/CtaBand";
 import "./Home.css";
+
+const BENEFITS = [
+  {
+    title: "Innovation",
+    description:
+      "Using the latest in computational modeling and machine learning to predict how stacks will perform over time.",
+  },
+  {
+    title: "Reliability",
+    description:
+      "Robust models tested against rigorous industrial standards, built to be trusted in day-to-day operations.",
+  },
+  {
+    title: "Efficiency",
+    description:
+      "Optimized energy consumption for greener hydrogen production, with output targets still met.",
+  },
+];
 
 function Home() {
   useEffect(() => {
     document.title = "Home • Splitter";
   }, []);
 
-  const homeHeroSlides = [
-    "/images/hero-1.jpg",
-    "/images/hero-2.jpg",
-    "/images/hero-3.jpg",
-  ];
-
-  const homeFeatureParagraphs = [
-    "We're designing robust stack management technology that provides a real-time virtual representation of physical electrolysis stacks. By integrating data from sensors with custom ML models, we provide effective predictive maintenance and operational optimization at scale.",
-    "We bridge the gap between theoretical design and real-world performance, ensuring that industrial partners can maximize the value of their assets.",
-  ];
-
-  const homeBenefits = [
-    {
-      title: "Innovation",
-      description:
-        "Leveraging the latest in computational management and machine learning.",
-      borderClass: "border-warning",
-    },
-    {
-      title: "Reliability",
-      description:
-        "Robust models tested against rigorous industrial standards.",
-      borderClass: "border-primary",
-    },
-    {
-      title: "Efficiency",
-      description:
-        "Optimizing energy consumption for greener hydrogen production.",
-      borderClass: "border-warning",
-    },
-  ];
-
   return (
-    <>
+    <div>
       <Hero
-        slides={homeHeroSlides}
-        title="Intelligent Monitoring Solutions for Electrolysis Stacks"
+        image="/images/hero-1.jpg"
+        eyebrow="Predictive maintenance for green hydrogen production"
+        title="Intelligent monitoring for electrolysis stacks"
         text="Team Splitter creates advanced simulation and modeling solutions to optimize hydrogen production efficiency and longevity."
-        primaryAction={{ text: "View Our Solutions", link: "/solutions/" }}
-        secondaryAction={{ text: "About The Team", link: "/about/" }}
+        primaryAction={{ text: "View our solutions", link: "/solutions/" }}
+        secondaryAction={{ text: "About the team", link: "/about/" }}
       />
-      <TextAndImageSection
-        heading="Precision Engineering"
-        paragraphs={homeFeatureParagraphs}
-        linkUrl="/solutions/"
-        linkText="Learn more about our technology &rarr;"
-        imgSrc="/images/software.png"
-        imgAlt="System Management Visualization"
+
+      <section className="section">
+        <div className="container feature-grid">
+          <div className="feature-copy">
+            <span className="eyebrow">What we do</span>
+            <h2>Precision engineering</h2>
+            <p>
+              We're designing robust stack management technology that provides
+              a real-time virtual representation of physical electrolysis
+              stacks. By integrating sensor data with custom ML models, we
+              deliver effective predictive maintenance and operational
+              optimization at scale.
+            </p>
+            <p>
+              We bridge the gap between theoretical design and real-world
+              performance, so industrial partners can maximize the value of
+              their assets.
+            </p>
+            <Link to="/solutions/" className="text-link">
+              Learn more about our technology
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          </div>
+          <figure className="feature-photo">
+            <img
+              src="/images/euroteqathon-pitch.jpg"
+              title="Charlie pitching Splitter at the EuroTeQaThon 2026"
+              alt="Charlie Johnston presenting Splitter's live stack telemetry on stage at the EuroTeQaThon 2026"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="section bg-light">
+        <div className="container">
+          <div className="benefits-head">
+            <h2>Why partner with us?</h2>
+          </div>
+          <div className="benefits-grid">
+            {BENEFITS.map((b, i) => (
+              <article className="benefit-card" key={b.title}>
+                <span className="benefit-index">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{b.title}</h3>
+                <p>{b.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Curious what your stacks are telling you?"
+        text="Connect with our team to learn more about our modeling approach and explore collaboration opportunities."
+        actionText="Get in touch"
+        actionTo="/about/#contact"
       />
-      <CardGridSection heading="Why Partner With Us?" cards={homeBenefits} />
-    </>
+    </div>
   );
 }
-
-import Hero from "../components/Hero";
-import TextAndImageSection from "../components/TextAndImageSection";
-import CardGridSection from "../components/CardGridSection";
 
 export default Home;

@@ -1,154 +1,183 @@
-/* Hero Section */
-.hero-wrapper {
+/* ---------- Hero ---------- */
+
+.hero {
   position: relative;
-  min-height: 600px;
-  overflow: hidden;
+  min-height: min(72vh, 620px);
   display: flex;
   align-items: center;
-  color: white;
+  overflow: hidden;
+  background-color: var(--brand-blue);
 }
 
-.hero-slide {
+.hero-image {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  transition: opacity 1.5s ease-in-out;
-  z-index: 0;
+  inset: 0;
 }
 
-.hero-slide.active {
-  opacity: 1;
+.hero-image img {
+  width: 100%;
+  height: 112%;
+  margin-top: -6%;
+  object-fit: cover;
+  will-change: transform;
 }
 
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(17, 49, 109, 0.85);
-  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(9, 24, 56, 0.88) 0%,
+      rgba(9, 24, 56, 0.68) 45%,
+      rgba(9, 24, 56, 0.28) 100%
+    );
 }
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   width: 100%;
-  padding-top: 100px;
-  padding-bottom: 100px;
+  padding-top: clamp(56px, 7vw, 88px);
+  padding-bottom: clamp(56px, 7vw, 88px);
 }
 
-.hero-content-inner {
-  max-width: 800px;
+.hero-eyebrow {
+  color: var(--sky-on-navy);
 }
 
 .hero-title {
-  font-size: 3.4rem;
-  margin-bottom: 1.5rem;
-  color: white;
-  margin-top: 0;
+  color: #fff;
+  max-width: 26ch;
+  text-wrap: balance; /* two even lines: "Intelligent monitoring / for electrolysis stacks" */
+  margin-bottom: 0.4em;
 }
 
 .hero-text {
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
-  opacity: 0.9;
-  color: white;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.12rem;
+  max-width: 50ch;
+  margin-bottom: 2em;
 }
 
 .hero-actions {
   display: flex;
+  gap: 14px;
   flex-wrap: wrap;
-  gap: 10px;
 }
 
-/* Feature Section */
+/* ---------- Feature (text + product) ---------- */
+
 .feature-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(36px, 6vw, 80px);
   align-items: center;
 }
 
-.feature-heading {
-  color: var(--brand-blue);
-  margin-top: 0;
-}
-
-.feature-link {
-  font-weight: 600;
-  color: var(--brand-accent);
-  text-decoration: none;
-}
-
-.feature-image-wrapper {
-  border-radius: 4px;
+.feature-photo {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-raised);
 }
 
-.feature-image {
+.feature-photo img {
   width: 100%;
-  height: auto;
-  display: block;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
-/* Benefits Section */
-.benefits-heading {
-  margin-top: 0;
-  margin-bottom: 3rem;
+/* same navy whisper as the Solutions photos */
+.feature-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 49, 109, 0.12);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.feature-copy .text-link {
+  margin-top: 6px;
+}
+
+/* ---------- Benefits ---------- */
+
+.benefits-head {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.benefits-head h2 {
+  margin-bottom: 0;
 }
 
 .benefits-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 22px;
 }
 
 .benefit-card {
-  background: white;
-  padding: 30px;
-  border-radius: 4px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  background: var(--bg-widget);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius);
+  padding: 30px 28px 26px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 
-.benefit-card.border-warning {
-  border-top: 4px solid var(--brand-accent);
+.benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-raised);
 }
 
-.benefit-card.border-primary {
-  border-top: 4px solid var(--brand-blue);
+.benefit-index {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 4px 9px;
+  margin-bottom: 18px;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  .hero-wrapper {
-    min-height: 500px;
-  }
+.benefit-card h3 {
+  margin-bottom: 0.4em;
+}
 
-  .hero-content {
-    padding-top: 60px;
-    padding-bottom: 60px;
-  }
+.benefit-card p {
+  margin: 0;
+  font-size: 0.97rem;
+}
 
-  .hero-title {
-    font-size: 2.5rem;
-  }
+/* ---------- Responsive ---------- */
 
-  .hero-text {
-    font-size: 1.1rem;
+/* phones: hero buttons stack at full width */
+@media (max-width: 540px) {
+  .hero-actions {
+    flex-direction: column;
   }
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
 
+@media (max-width: 920px) {
   .feature-grid {
     grid-template-columns: 1fr;
   }
-
   .benefits-grid {
     grid-template-columns: 1fr;
+    max-width: 560px;
   }
 }
