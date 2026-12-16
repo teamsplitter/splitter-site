@@ -48,7 +48,8 @@
 
 .hero-title {
   color: #fff;
-  max-width: 16ch;
+  max-width: 26ch;
+  text-wrap: balance; /* two even lines: "Intelligent monitoring / for electrolysis stacks" */
   margin-bottom: 0.4em;
 }
 
